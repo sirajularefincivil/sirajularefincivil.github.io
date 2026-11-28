@@ -3,189 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Features · FSM</title>
-<meta name="description" content="Every FSM indicator feature explained with pictures: setups, market structure, OTE, valid highs and lows, CISD projections, dealing ranges, HTF panel, separators, true-day candles and T-spots.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/pages.css">
+<title>Features · RSCM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every RSCM feature on real charts: setups, CISD and projections, wick zones, SMT, market structure, valid swings, dealing range, OTE, HTF panel, true-day candles, levels and alerts.">
+<meta property="og:title" content="Features · RSCM">
+<meta property="og:description" content="Every RSCM feature on real charts: setups, CISD and projections, wick zones, SMT, market structure, valid swings, dealing range, OTE, HTF panel, true-day candles, levels and alerts.">
+<meta property="og:image" content="assets/f-setup.png">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 30 30' aria-hidden='true'><rect x='0.5' y='0.5' width='29' height='29' rx='7' fill='%2314161f' stroke='%23262a36'/><line x1='8' y1='11' x2='8' y2='21' stroke='%23787b86' stroke-width='1.4'/><rect x='6' y='13' width='4' height='6' rx='1' fill='%2326a69a'/><line x1='15' y1='5.5' x2='15' y2='19' stroke='%23787b86' stroke-width='1.4'/><rect x='13' y='11' width='4' height='5' rx='1' fill='%23d1d4dc'/><line x1='15' y1='5.5' x2='11' y2='5.5' stroke='%23ffd54f' stroke-width='1.4'/><line x1='22' y1='12' x2='22' y2='25' stroke='%23787b86' stroke-width='1.4'/><rect x='20' y='14' width='4' height='9' rx='1' fill='%23d1d4dc'/><line x1='19' y1='16.5' x2='26' y2='16.5' stroke='%23ff5252' stroke-width='1.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="FSM home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#26a69a"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#0d0f13"/></svg>
-      FSM
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="how-it-works.html">How it works</a>
-      <a href="indicator.html" aria-current="page" style="color:var(--fg)">Features</a>
-      <a href="index.html#learn">Learn</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="index.html#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary" href="index.html#pricing">Get FSM</a>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+<a class="brand" href="./" aria-label="RSCM home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect x="0.5" y="0.5" width="29" height="29" rx="7" fill="#14161f" stroke="#262a36"/>
+<line x1="8" y1="11" x2="8" y2="21" stroke="#787b86" stroke-width="1.4"/><rect x="6" y="13" width="4" height="6" rx="1" fill="#26a69a"/>
+<line x1="15" y1="5.5" x2="15" y2="19" stroke="#787b86" stroke-width="1.4"/><rect x="13" y="11" width="4" height="5" rx="1" fill="#d1d4dc"/>
+<line x1="15" y1="5.5" x2="11" y2="5.5" stroke="#ffd54f" stroke-width="1.4"/>
+<line x1="22" y1="12" x2="22" y2="25" stroke="#787b86" stroke-width="1.4"/><rect x="20" y="14" width="4" height="9" rx="1" fill="#d1d4dc"/>
+<line x1="19" y1="16.5" x2="26" y2="16.5" stroke="#ff5252" stroke-width="1.6"/></svg><span>RSCM<small>Reversed Swing Continuation Model</small></span></a>
+<nav class="nav" aria-label="Main"><a href="how-it-works.html">How it works</a><a href="indicator.html" aria-current="page">Features</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a class="btn btn-primary" href="./#pricing">Get RSCM</a></nav>
+</div></header>
 <main>
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Features</p>
-    <h1>Every feature of FSM, explained.</h1>
-    <p class="lead">Ten parts of the indicator, each with a picture from a real chart. Most images are screenshots of FSM v6.53 on TradingView; the rest are drawn from the same gold data or are labelled as illustrations.</p>
-    <nav class="toc" aria-label="Features"><ol><li><a href="#setups">Setups</a></li>
-<li><a href="#structure">Market structure</a></li>
-<li><a href="#ote">OTE zones</a></li>
-<li><a href="#valid">Valid highs and lows</a></li>
-<li><a href="#projections">CISD projections</a></li>
-<li><a href="#dealing">Dealing ranges</a></li>
-<li><a href="#panel">HTF panel</a></li>
-<li><a href="#separators">HTF vertical separators</a></li>
-<li><a href="#trueday">True-day open candles</a></li>
-<li><a href="#tspot">T-spots</a></li></ol></nav>
-  </div>
-</section>
-<section class="fsec" id="setups">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">01</p><h2>Setups</h2><p>A setup starts when <b>C2</b> takes the high or low of <b>C1</b>, trades into a higher-timeframe point of interest and closes back inside C1. FSM numbers each swing candle on the chart (C1, C2, C3 …) and keeps the count until the setup ends.</p>
-<ul class="ticks"><li><b>Type 1</b> valid when C3 continues away from C2</li><li><b>Type 2</b> valid when C3 closes back inside C1</li><li><b>✓</b> on a candle that confirmed the move</li><li><b>✕</b> when price trades through the C2 extreme and the setup ends</li></ul>
-<p>Outside C2s, SMT standing in for the sweep, and an opposite setup kept hidden until it is needed are all handled for you.</p></div>
-    <div class="figs"><figure class="fshot fshot-shot"><img src="assets/f-setup.jpg" width="525" height="710" alt="FSM bearish setup on gold: C1, C2 with a valid-high dot, C3 tick, C4 tick and C5 labels above the candles, with CISD lines and T-spot boxes." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> A Type 1 bearish setup on XAUUSD 1H, C1 to C5.</figcaption></figure><figure class="fshot fshot-shot"><img src="assets/f-invalid.jpg" width="720" height="600" alt="An older FSM setup on gold: C1, C2, C3 tick, C4 tick, C5, then C6 marked with a cross where price traded back through the C2 high." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> An earlier setup: C6 is marked ✕ when price breaks the C2 extreme.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="structure">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">02</p><h2>Market structure</h2><p>FSM marks <b>BOS</b> and <b>CHoCH</b> only when they meet strict rules, so not every break is a signal.</p>
-<ul class="ticks"><li><b>BOS</b> counts when the pullback before it swept liquidity and retraced at least 50% of the previous break (both rules by default, adjustable)</li><li><b>CHoCH</b> also needs a CISD</li><li><b>Close</b> breaks need a candle close; a wick only moves the level</li><li><b>BOS SMT</b> the correlated market's valid break can confirm yours</li></ul>
-<p>On by default in the Swing and Structure only presets.</p></div>
-    <div class="figs"><figure class="fshot fshot-ill"><svg viewBox="0 0 640 300" role="img" aria-label="Illustration of market structure: higher highs with a BOS above the first high after a sweep and 50 percent retrace, then a CHoCH below the last higher low confirmed by a CISD.">
-<rect width="640" height="300" fill="#0b0c10"/>
-<g stroke="#1f232c"><line x1="0" y1="75" x2="640" y2="75"/><line x1="0" y1="150" x2="640" y2="150"/><line x1="0" y1="225" x2="640" y2="225"/></g>
-<polyline points="20,262 120,140 170,212 265,80 320,150 370,118 440,226 480,196 560,262" fill="none" stroke="#e8e9ec" stroke-width="2.5" stroke-linejoin="round"/>
-<line x1="120" y1="140" x2="232" y2="140" stroke="#26a69a" stroke-dasharray="6 4" stroke-width="1.5"/>
-<text x="176" y="132" fill="#26a69a" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">BOS</text>
-<line x1="60" y1="200" x2="200" y2="200" stroke="#4c8dff" stroke-dasharray="3 4"/>
-<text x="150" y="240" fill="#9aa1ad" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">sweep + 50% retrace</text>
-<line x1="320" y1="150" x2="398" y2="150" stroke="#ef5350" stroke-dasharray="6 4" stroke-width="1.5"/>
-<text x="360" y="168" fill="#ef5350" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" text-anchor="middle">CHoCH</text>
-<line x1="368" y1="132" x2="420" y2="132" stroke="#ef5350" stroke-width="2.5"/>
-<text x="426" y="136" fill="#ef5350" font-family="IBM Plex Mono, monospace" font-size="11">CISD</text>
-<circle cx="265" cy="68" r="5" fill="#ef5350"/><circle cx="320" cy="162" r="0" fill="none"/>
-<text x="265" y="54" fill="#9aa1ad" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">valid high</text>
-<text x="370" y="106" fill="#9aa1ad" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">lower high</text>
-</svg><figcaption><span class="src src-ill">Illustration</span> How FSM reads a BOS and a CHoCH.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="ote">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">03</p><h2>OTE zones</h2><p>The <b>optimal trade entry</b> zone of the last BOS or CHoCH leg: the 62% to 79% retracement, with a dashed line at 70.5%. It shows where a pullback inside the new structure is most likely to turn.</p>
-<p>Off by default. Switch OTE on in Modules, and set the levels in Look and feel.</p></div>
-    <div class="figs"><figure class="fshot fshot-ill"><svg viewBox="0 0 640 300" role="img" aria-label="Illustration of an OTE zone: after a bullish BOS leg, the 62 to 79 percent retracement of the leg is shaded, with a dashed line at 70.5 percent, and price pulls back into it before continuing higher.">
-<rect width="640" height="300" fill="#0b0c10"/>
-<rect x="300" y="180" width="320" height="36" fill="rgba(239,83,80,0.16)" stroke="rgba(239,83,80,0.5)"/>
-<line x1="300" y1="198" x2="620" y2="198" stroke="#ef5350" stroke-dasharray="6 4"/>
-<g font-family="IBM Plex Mono, monospace" font-size="11" fill="#9aa1ad">
-<line x1="60" y1="50" x2="620" y2="50" stroke="#262b35"/><text x="612" y="44" text-anchor="end">0 · leg high</text>
-<line x1="60" y1="260" x2="620" y2="260" stroke="#262b35"/><text x="612" y="276" text-anchor="end">100 · leg low</text>
-<text x="612" y="174" text-anchor="end" fill="#ef5350">62%</text><text x="612" y="230" text-anchor="end" fill="#ef5350">79%</text><text x="306" y="194" fill="#ef5350">70.5</text>
-</g>
-<polyline points="60,260 120,200 150,220 230,100 250,120 300,50 350,120 380,105 430,200 470,160 520,110 560,30" fill="none" stroke="#e8e9ec" stroke-width="2.5" stroke-linejoin="round"/>
-<text x="180" y="150" fill="#26a69a" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">BOS leg</text>
-<text x="436" y="226" fill="#ef5350" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">OTE</text>
-</svg><figcaption><span class="src src-ill">Illustration</span> The OTE zone sits at 62–79% of the last structure leg.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="valid">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">04</p><h2>Valid highs and lows</h2><p>Not every swing is a level. FSM <b>cements</b> a high only when a later candle's <b>body</b> closes below the previous candle's low. A wick below only moves the reference to that candle's low. Lows are the mirror.</p>
-<p>Valid highs get a red dot above them, valid lows a green dot below. When the correlated market cements its swing first, FSM can validate yours by SMT. These valid swings anchor the dealing range and market structure.</p></div>
-    <div class="figs"><figure class="fshot fshot-ill"><svg viewBox="0 0 640 260" role="img" aria-label="Illustration of the valid high rule: a wick below the previous low only moves the level; the next candle body closing below the previous low makes the high valid and FSM marks it with a dot.">
-<rect width="640" height="260" fill="#0b0c10"/>
-<line x1="60" y1="170" x2="60" y2="222" stroke="#26a69a" stroke-width="2"/><rect x="49" y="180" width="22" height="30" fill="#26a69a"/><line x1="130" y1="128" x2="130" y2="188" stroke="#26a69a" stroke-width="2"/><rect x="119" y="140" width="22" height="40" fill="#26a69a"/><line x1="200" y1="95" x2="200" y2="150" stroke="#26a69a" stroke-width="2"/><rect x="189" y="105" width="22" height="35" fill="#26a69a"/><line x1="270" y1="62" x2="270" y2="115" stroke="#26a69a" stroke-width="2"/><rect x="259" y="80" width="22" height="25" fill="#26a69a"/><line x1="340" y1="74" x2="340" y2="128" stroke="#ef5350" stroke-width="2"/><rect x="329" y="82" width="22" height="26" fill="#ef5350"/><line x1="410" y1="100" x2="410" y2="178" stroke="#ef5350" stroke-width="2"/><rect x="399" y="108" width="22" height="60" fill="#ef5350"/><circle cx="270" cy="46" r="6" fill="#ef5350"/>
-<line x1="270" y1="115" x2="380" y2="115" stroke="#9aa1ad" stroke-dasharray="4 4"/>
-<line x1="340" y1="128" x2="450" y2="128" stroke="#f0b429" stroke-dasharray="4 4"/>
-<g font-family="IBM Plex Mono, monospace" font-size="12">
-<text x="290" y="50" fill="#ef5350" font-weight="600">valid high</text>
-<text x="456" y="112" fill="#9aa1ad">wick below: the level</text><text x="456" y="128" fill="#9aa1ad">moves to this low</text>
-<text x="456" y="160" fill="#f0b429" font-weight="600">body closes below</text><text x="456" y="176" fill="#f0b429" font-weight="600">→ the high is cemented</text>
-</g></svg><figcaption><span class="src src-ill">Illustration</span> The body-close rule that makes a high valid.</figcaption></figure><figure class="fshot fshot-shot"><img src="assets/f-valid.jpg" width="1500" height="730" alt="FSM on gold from mid October to 10 November with valid-high dots above the 16 and 28 October highs and valid-low dots below the 23 and 30 October lows." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> Valid highs and lows on XAUUSD 1H, October to November 2026.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="projections">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">05</p><h2>CISD projections</h2><p>Once a setup's CISD confirms, FSM projects how far the move can expand, in multiples of the leg that made the extreme, measured beyond the end of that leg. The defaults are <b>-1, -2, -2.5, -4 and -4.5</b>.</p>
-<p>The largest level is the <b>max expansion</b>: it has its own alert, and the status table shows how far price has reached. In the gold setup the leg was 48.03 points, and price reached -5.2 on 12 November.</p>
-<p>Off by default. Switch CISD projections on in Modules and choose the levels in Look and feel.</p></div>
-    <div class="figs"><figure class="fshot fshot-data"><canvas class="fig-canvas fig-projections" data-fsm-fig="projections" role="img" aria-label="Gold from 9 to 12 November: the 4102.08 CISD and projection lines at -1 4052.44, -2 4004.41, -2.5 3980.40, -4 3908.35 and -4.5 3884.34, with the low at 3852.43 labelled reached -5.2."></canvas><figcaption><span class="src src-data">Drawn from real XAUUSD data</span> Projections of the XAUUSD setup: base 4100.47, leg 48.03.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="dealing">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">06</p><h2>Dealing ranges</h2><p>The <b>dealing range</b> is the swing-timeframe range between valid highs and lows that price is trading in now. FSM draws its <b>100, 75, 50, 25 and 0</b> levels (DRT) on the chart, or premium and discount boxes if you prefer.</p>
-<p>Above 50 is premium, where sells make sense; below is discount. Hover a DRT label to see which candles made the range and whether a swing-candle close has broken it. C2 points of interest are only taken from inside this range.</p></div>
-    <div class="figs"><figure class="fshot fshot-shot"><img src="assets/f-drt.jpg" width="1210" height="740" alt="FSM on gold with dealing range lines labelled 100 DRT, 75 DRT, 50 DRT, 25 DRT and 0 DRT across the chart from the 4148 high to the 3870 low." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> The dealing range from the 4148.50 high to the 3870.12 low.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="panel">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">07</p><h2>HTF panel</h2><p>The swing candles drawn to the right of price, so you can see the higher timeframe without switching charts. Each candle has its date, and the setup's candles are labelled C1, C2, C3 …</p>
-<p>By default the panel shows the candles from the current dealing range plus the one forming now. You can set a fixed count instead, place it after the last bar or after the week's end, and show the dealing range inside it.</p></div>
-    <div class="figs"><figure class="fshot fshot-shot"><img src="assets/shot-panel.jpg" width="275" height="700" alt="FSM higher-timeframe panel of daily gold candles from 30 October to 12 November, labelled C1 on 6 November, C2 on 9 November, then C3, C4 and C5." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> The daily candle panel next to a 1H chart.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="separators">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">08</p><h2>HTF vertical separators</h2><p>A dotted vertical line where each swing candle starts, so you can see on your lower-timeframe chart exactly which hours belong to which higher-timeframe candle.</p>
-<p>By default FSM draws separators for the newest 4 swing candles. Set it to Automatic for one per panel candle, and choose the line style and width.</p></div>
-    <div class="figs"><figure class="fshot fshot-shot"><img src="assets/f-sep.jpg" width="740" height="800" alt="FSM on gold 1H with dotted vertical lines at the start of each daily candle, beside the HTF panel of daily candles." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> Dotted separators mark each daily candle on the 1H chart.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="trueday">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">09</p><h2>True-day open candles</h2><p>FSM builds its swing candles on the true clock: a daily candle starts at <b>00:00 New York</b>, not at your broker's server midnight. Sunday evening's hours belong to Friday's candle, so there are no tiny Sunday candles. Weekly candles start with Monday's trading day, and monthly candles on the 1st.</p>
-<p>You can change the start hour and time zone (17:00 for forex brokers, 18:00 for CME futures). The time zone is also the clock for sessions, killzones and opens.</p></div>
-    <div class="figs"><figure class="fshot fshot-data"><canvas class="fig-canvas fig-trueday" data-fsm-fig="trueday" role="img" aria-label="Daily gold candles 4 to 12 November two ways: broker candles that start at 17:00 New York, and FSM true-day candles that start at 00:00 New York, where C1 on 6 November and C2 on 9 November form the setup."></canvas><figcaption><span class="src src-data">Drawn from real XAUUSD data</span> The same week two ways. Only the true-day candles show C2 closing back inside C1.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec" id="tspot">
-  <div class="wrap fgrid">
-    <div class="copy"><p class="fnum">10</p><h2>T-spots</h2><p>The <b>T-spot</b> is the zone from the previous swing candle's close to its equilibrium (50% of its range). After a swing candle closes in the setup's direction, price often pulls back into this zone before the next leg, so it is where continuation CISDs and entries tend to form.</p>
-<p>The status table ticks the T-spot rule once price has traded into it.</p></div>
-    <div class="figs"><figure class="fshot fshot-shot"><img src="assets/f-tspot.jpg" width="440" height="480" alt="Close-up of FSM T-spot boxes on gold: grey boxes for C4 and C5 with red continuation CISD lines where price pulled back into them." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> T-spots for C4 and C5, each followed by a continuation CISD.</figcaption></figure></div>
-  </div>
-</section>
-<section class="fsec">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Also on the chart</p><h2>Status table and SMT.</h2></div>
-    <div class="split">
-      <figure class="fshot fshot-shot"><img src="assets/shot-status.png" width="560" height="372" alt="FSM status table: Bearish, Type 1, C2 closure, reached -5.2; rules POI swing high, sweep, CISD, SMT silver, T-spot and EQ held ticked, IFVG none, score 6 of 7." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> The status table scores every rule: 6 of 7 here.</figcaption></figure>
-      <figure class="fshot fshot-shot"><img src="assets/shot-smt.jpg" width="902" height="350" alt="FSM SMT line in orange from the 28 October high to the 9 November C2 high on gold, labelled silver." loading="lazy"><figcaption><span class="src src-shot">Real FSM screenshot</span> SMT: gold took its 28 October high, silver did not.</figcaption></figure>
-    </div>
-  </div>
-</section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="closing"><div class="box">
-      <h2>Ready to let FSM mark it for you?</h2>
-      <p class="lead">From $24.99 a month. Works on free TradingView plans. Cancel any time.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="index.html#pricing">See pricing</a><a class="btn btn-ghost" href="index.html#faq">Read the FAQ</a></div>
-    </div></div>
-  </div>
-</section>
+<section class="page-head"><div class="wrap">
+<span class="eyebrow">Features · v6.56</span><h1>Every part of RSCM, on real charts</h1>
+<p class="lede">Each picture is drawn from real market data with the indicator's own rules, in its Black theme. Times are New York. Settings names match the indicator's settings window.</p>
+<nav class="toc" aria-label="Features"><a href="#setups">C1 → C2 → C3 setups</a><a href="#types">Type 1 and Type 2</a><a href="#invalid">Invalidation ✕</a><a href="#cisd">CISD and expansion projections</a><a href="#wick-zones">Wick zones</a><a href="#smt">Automatic SMT</a><a href="#structure">Market structure with strict rules</a><a href="#valid-swings">Valid highs and lows</a><a href="#dealing-range">Dealing range</a><a href="#ote">OTE zone</a><a href="#htf-panel">HTF panel and separators</a><a href="#true-day">True-day candles</a><a href="#levels">Levels, sessions and killzones</a><a href="#status-table">Status table and alerts</a></nav></div></section>
+<section id="setups" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>C1 → C2 → C3 setups</h2><p class="lede" style="font-size:1.03rem">A setup starts when C2 takes the high or low of C1, trades into a higher-timeframe point of interest and closes back inside C1. The lower timeframe then has to agree with a CISD.</p><ul><li><strong>Numbered swing candles:</strong> C1, C2, C3 and on, with a ✓ on each candle that confirmed the move.</li><li><strong>C1 sweep line</strong> from the C1 extreme to the candle that took it.</li><li><strong>HTF POI for C2:</strong> FVG, IFVG, BPR, swing high / low, rejection block, opposing candles, breaker, mitigation block or volume imbalance inside the dealing range.</li><li><strong>Handled for you:</strong> outside C2s, SMT standing in for the sweep, and a hidden opposite setup that revives when the first one fails.</li></ul><p class="setting">Modules → <b>Setups</b> · Look and feel → setups kept, C numbers, sweep line</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-setup.png" alt="C1 → C2 → C3 setups drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>Gold 1H, 6–12 Nov 2026. Bearish Type 1: C2 swept 4,134.07 into an old swing high and closed back inside; CISD 4,102.08. Past example, for education.</figcaption></figure>
+</div></section><section id="types" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Type 1 and Type 2</h2><p class="lede" style="font-size:1.03rem">Two ways a setup becomes valid at the C3 close. Both are tracked candle by candle until they end.</p><ul><li><strong>Type 1:</strong> C3 continues away from C2.</li><li><strong>Type 2:</strong> C3 closes back inside C1's range.</li><li><strong>Setups end after</strong> C3, C4, C5, C6 or never (C7+, the default).</li></ul><p class="setting">Model rules → <b>Setups end after</b></p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-type2.png" alt="Type 1 and Type 2 drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>EURUSD 1H, 3–6 Nov 2026. Bearish Type 2: C3 closed back inside C1, then C4 delivered lower. Past example, for education.</figcaption></figure>
+</div></section><section id="invalid" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Invalidation ✕</h2><p class="lede" style="font-size:1.03rem">A setup ends only when price trades through the C2 extreme. The ✕ is drawn where it happened and fires its own alert, so you see failed setups as clearly as the ones that work.</p><ul><li><strong>The ✕ level</strong> is always shown in the status table.</li><li><strong>Tracking continues</strong> even when an opposite setup starts.</li></ul><p class="setting">Alerts → <b>✕ Invalidated</b></p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-invalid.png" alt="Invalidation ✕ drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 1H, 6–8 Oct 2026. A bullish setup that failed: price traded back through the C2 low on Thu 8 Oct. Past example, for education.</figcaption></figure>
+</div></section><section id="cisd" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>CISD and expansion projections</h2><p class="lede" style="font-size:1.03rem">The CISD is the open of the run of candles that made the extreme. A close through it is the change in state of delivery. After it confirms, RSCM projects expansion levels as multiples of that leg.</p><ul><li><strong>Setup CISD, SMT CISD and early CISD</strong> (dashed, while C2 is still forming).</li><li><strong>Continuation CISDs</strong> after a pullback that tapped an LTF POI: the later entries in the same direction.</li><li><strong>Projections:</strong> −1, −2, −2.5, −4, −4.5 by default, or your own list of up to 10. The largest is max expansion, with its own alert.</li></ul><p class="setting">Modules → <b>CISD projections</b> (off by default) · Look and feel → projections</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-cisd.png" alt="CISD and expansion projections drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 1H, 4–6 Nov 2026. CISD 28,158.3 broke on Wed 4 Nov 23:00; price reached past the −2.5 projection. Past example, for education.</figcaption></figure>
+</div></section><section id="wick-zones" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Wick zones</h2><p class="lede" style="font-size:1.03rem">The zone from the previous swing candle's close to its 50% level. Price often pulls back into it before the next leg, and that is where continuation CISDs tend to form.</p><ul><li><strong>Zone or line</strong> style.</li><li><strong>Status table</strong> ticks the wick-zone rule once price trades into it.</li></ul><p class="setting">Modules → <b>Wick zone</b> · Look and feel → zone / line</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-wickzone.png" alt="Wick zones drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>DXY 1H, 27 Oct – 2 Nov 2026. Bearish setup: each band is a wick zone; red lines are continuation CISDs. Past example, for education.</figcaption></figure>
+</div></section><section id="smt" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Automatic SMT</h2><p class="lede" style="font-size:1.03rem">Smart money technique: two correlated markets disagree at a key level. One takes the old high or low, the other does not. RSCM finds the partner for you on any broker feed.</p><ul><li><strong>Three kinds:</strong> reversal (C1 → C2), C2 → C3, and old swing.</li><li><strong>SMT can replace the C2 sweep</strong> when the partner swept and closed back inside.</li><li><strong>Pair 2</strong> (for example DXY for metals and forex) as confluence or as signals too, and inverse pairs.</li></ul><p class="setting">Modules → <b>SMT lines</b> · SMT → pair 1, pair 2, kinds</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-smt.png" alt="Automatic SMT drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 vs SP500 1H, 5–10 Nov 2026. NAS100 swept its old low at 27,084.3; SP500 held above 7,299.4. Past example, for education.</figcaption></figure>
+</div></section><section id="structure" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Market structure with strict rules</h2><p class="lede" style="font-size:1.03rem">BOS and CHoCH are marked only when the rules pass, so the chart shows fewer, cleaner breaks.</p><ul><li><strong>BOS</strong> needs a pullback that swept liquidity and retraced at least 50% of the previous break (both on by default).</li><li><strong>CHoCH</strong> also needs a CISD.</li><li><strong>Close breaks:</strong> a wick through a level only moves it.</li><li><strong>BOS SMT:</strong> a correlated market's valid break can confirm a BOS.</li></ul><p class="setting">Modules → <b>Market structure</b> (Swing and Structure-only presets) · Model rules → BOS counts when its pullback</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-structure.png" alt="Market structure with strict rules drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>S&amp;P 500 1H, 8–16 Oct 2026. Coloured lines passed every rule; grey lines closed beyond the level but failed one. Past example, for education.</figcaption></figure>
+</div></section><section id="valid-swings" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Valid highs and lows</h2><p class="lede" style="font-size:1.03rem">A high is cemented only when a later candle's body closes below the previous candle's low. A wick below only moves the reference. Lows mirror it.</p><ul><li><strong>Red dot</strong> above a valid high, <strong>green dot</strong> below a valid low.</li><li><strong>SMT can validate</strong> a swing.</li><li><strong>The dealing range and structure</strong> are built only from these swings.</li></ul><p class="setting">Modules → <b>Valid swings</b> · Look and feel → icon and size, swing TF or chart TF</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-valid.png" alt="Valid highs and lows drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 daily, Jul–Oct 2026. Past example, for education.</figcaption></figure>
+</div></section><section id="dealing-range" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Dealing range</h2><p class="lede" style="font-size:1.03rem">The swing-timeframe range between the last valid high and low. Above 50% is premium (look for sells), below is discount (look for buys). C2 points of interest only count from inside it.</p><ul><li><strong>DRT lines</strong> 100 / 75 / 50 / 25 / 0, <strong>premium / discount boxes</strong>, or both.</li><li><strong>Hover a DRT label</strong> to see the range candles and whether a close has broken them.</li><li><strong>HTF POIs</strong> can be drawn inside the range.</li></ul><p class="setting">Modules → <b>Chart dealing range</b> · Look and feel → Chart DR</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-dealing.png" alt="Dealing range drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>S&amp;P 500 1H, 14–23 Oct 2026. Range 7,636.23 – 7,844.88. Past example, for education.</figcaption></figure>
+</div></section><section id="ote" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>OTE zone</h2><p class="lede" style="font-size:1.03rem">The optimal trade entry zone of the last BOS or CHoCH leg: 62% to 79% retracement, with a dashed line at 70.5%.</p><ul><li><strong>Your own levels</strong> for the zone and the line.</li><li><strong>Off by default.</strong></li></ul><p class="setting">Modules → <b>OTE</b> · Look and feel → Chart DR · OTE zone</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-ote.png" alt="OTE zone drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>EURUSD 1H, 29 Oct – 11 Nov 2026. Leg 1.11041 → 1.12726. Past example, for education.</figcaption></figure>
+</div></section><section id="htf-panel" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>HTF panel and separators</h2><p class="lede" style="font-size:1.03rem">The swing candles drawn to the right of price with their dates and C numbers, so you never switch timeframes to see the sequence.</p><ul><li><strong>Automatic:</strong> the candles of the current dealing range plus the one forming. Or a fixed count.</li><li><strong>Panel extras:</strong> sweep, EQ of C2 / C3, the dealing range inside the panel.</li><li><strong>Separators:</strong> dotted lines where each swing candle starts. Newest 4 by default, or one per panel candle.</li></ul><p class="setting">Modules → <b>HTF panel</b>, <b>HTF separators</b> · Display → panel candles shown</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-panel.png" alt="HTF panel and separators drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>Gold 1H with its daily swing candles, 6–11 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section id="true-day" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>True-day candles</h2><p class="lede" style="font-size:1.03rem">Daily candles start at 00:00 New York, not at your broker's server midnight. Sunday evening hours belong to Friday's candle. Weekly candles start with Monday's trading day, monthly on the 1st.</p><ul><li><strong>Same candles on every broker,</strong> so C1, C2 and C3 never depend on your feed.</li><li><strong>Change the start hour and time zone</strong> (17:00 for forex brokers, 18:00 for CME futures). The same time zone sets sessions, killzones and opens.</li></ul><p class="setting">Model rules → <b>True-day candles · day starts</b></p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-trueday.png" alt="True-day candles drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>Gold 1H, 2–6 Nov 2026, grouped two ways. The candles differ, and so would the setup. Past example, for education.</figcaption></figure>
+</div></section><section id="levels" class="fsec-wrap"><div class="wrap fsec">
+<div class="txt"><h2>Levels, sessions and killzones</h2><p class="lede" style="font-size:1.03rem">The reference levels most traders draw by hand, drawn for you and ended where price takes them.</p><ul><li><strong>Previous day and week</strong> high and low.</li><li><strong>London and Asia</strong> session high and low, with your own session times.</li><li><strong>Day and week opens,</strong> day and week separators, HTF failure swings.</li><li><strong>Killzones</strong> for indices or forex times.</li></ul><p class="setting">Modules → <b>Levels and sessions</b> · Look and feel → levels</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-levels.png" alt="Levels, sessions and killzones drawn on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 1H, Thu 5 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section id="status-table"><div class="wrap split">
+<div class="head" style="margin-bottom:0"><h2>Status table and alerts</h2><p class="lede" style="font-size:1.03rem">Header, bias bar with the running setup, the ✕ level, rule chips (POI · Sweep · CISD · SMT · Wick zone · EQ · IFVG) with a score, the range and the structure. Hover a chip for its detail. Place it in any corner.</p>
+<p class="setting">Display → <b>Status table</b> · Alerts → tick the events, then one alert with "Any alert() function call"</p></div>
+<div style="display:grid;gap:1.25rem"><div class="status" role="img" aria-label="Example of the RSCM status table">
+<div class="row hdr"><span>RSCM · XAUUSD · 1H → D1</span><span>Wed 11 Nov</span></div>
+<div class="row bias"><span>BIAS ▼ BEARISH · Type 1</span><span>C4</span></div>
+<div class="row"><span>C1 6 Nov · C2 9 Nov · C3 ✓ · C4 …</span><span class="muted">running</span></div>
+<div class="row warn"><span>✕ if price trades above 4,148.50</span><span>max −4.5</span></div>
+<div class="chips"><span>POI <b class="ok">✓</b></span><span>Sweep <b class="ok">✓</b></span><span>CISD <b class="ok">✓</b></span><span>SMT <b class="ok">✓</b></span><span>Wick zone <b class="ok">✓</b></span><span>EQ <b class="no">–</b></span><span>IFVG <b class="no">–</b></span><span>Score <b>5 / 7</b></span></div>
+<div class="row"><span>Range 3,870.12 – 4,148.50</span><span class="muted">premium</span></div>
+<div class="row"><span>Structure (D1)</span><span style="color:var(--bear)">bearish</span></div>
+</div><div class="alerts">
+<div class="alert"><small>Setup CISD</small>XAUUSD 60 · BEARISH setup CISD · 4102.08 · ✕ above 4148.50</div>
+<div class="alert"><small>Valid setup</small>XAUUSD 60 · BEARISH setup valid (Type 1) · C3 ✓</div>
+<div class="alert"><small>Continuation CISD</small>XAUUSD 60 · BEARISH continuation CISD C4 · 4058.52</div>
+<div class="alert max"><small>Max expansion</small>XAUUSD 60 · BEARISH max expansion reached · −4.5</div>
+<div class="alert inv"><small>Invalidated</small>NAS100 60 · BULLISH setup ✕ · price traded through the C2 low</div>
+</div></div></div></section>
+<section class="close"><div class="wrap"><div class="box"><div><h2>Ready to let RSCM mark it for you?</h2><p class="muted">From $24.99 a month. Works on free TradingView plans. Cancel any time.</p></div>
+<div class="cta-row"><a class="btn btn-primary" href="./#pricing">See pricing</a><a class="btn btn-ghost" href="./#faq">Read the FAQ</a></div></div></div></section>
 </main>
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="indicator.html">Features</a><a href="index.html#pricing">Pricing</a>
-      <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="risk.html">Risk disclaimer</a>
-    </div>
-    <p class="risk"><strong style="color:var(--muted)">Risk disclaimer.</strong> Trading carries a high risk of loss. FSM is a charting and education tool, not financial advice. Past results and chart examples do not guarantee future results.</p>
-    <p>© 2026 FSM · Fractal Sequence Model. TradingView is a trademark of TradingView, Inc. FSM is not affiliated with TradingView.</p>
-  </div>
-</footer>
-
-<script src="assets/xau-fig-data.js"></script>
-<script src="assets/fsm-figures.js"></script>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="./">Home</a><a href="how-it-works.html">How it works</a><a href="indicator.html">Features</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="risk.html">Risk disclaimer</a></nav>
+<p class="risk"><strong>Risk disclaimer.</strong> Trading forex, metals, indices, futures and crypto carries a high risk of loss and is not suitable for everyone. You can lose more than you deposit on leveraged products. RSCM is a charting and education tool. It does not give financial advice, trade signals to copy or any promise of profit. Every chart on this site is a real past example for education only. Past price behaviour does not guarantee future results. <a href="risk.html">Read the full disclaimer</a>.</p>
+<p>© 2026 RSCM · Reversed Swing Continuation Model · RSCM-Trading Academy. TradingView is a trademark of TradingView, Inc. RSCM is an independent indicator and is not affiliated with or endorsed by TradingView.</p>
+</div></footer>
 </body>
 </html>

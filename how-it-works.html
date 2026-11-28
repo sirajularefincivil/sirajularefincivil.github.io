@@ -3,97 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How it works · FSM</title>
-<meta name="description" content="The Fractal Sequence Model rule by rule, with a real gold setup replayed candle by candle.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/pages.css">
+<title>How it works · RSCM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The Reversed Swing Continuation Model, rule by rule, with real examples.">
+<meta property="og:title" content="How it works · RSCM">
+<meta property="og:description" content="The Reversed Swing Continuation Model, rule by rule, with real examples.">
+<meta property="og:image" content="assets/f-setup.png">
+<meta name="theme-color" content="#0e0e16">
+<link rel="icon" href="data:image/svg+xml,<svg width='30' height='30' viewBox='0 0 30 30' aria-hidden='true'><rect x='0.5' y='0.5' width='29' height='29' rx='7' fill='%2314161f' stroke='%23262a36'/><line x1='8' y1='11' x2='8' y2='21' stroke='%23787b86' stroke-width='1.4'/><rect x='6' y='13' width='4' height='6' rx='1' fill='%2326a69a'/><line x1='15' y1='5.5' x2='15' y2='19' stroke='%23787b86' stroke-width='1.4'/><rect x='13' y='11' width='4' height='5' rx='1' fill='%23d1d4dc'/><line x1='15' y1='5.5' x2='11' y2='5.5' stroke='%23ffd54f' stroke-width='1.4'/><line x1='22' y1='12' x2='22' y2='25' stroke='%23787b86' stroke-width='1.4'/><rect x='20' y='14' width='4' height='9' rx='1' fill='%23d1d4dc'/><line x1='19' y1='16.5' x2='26' y2='16.5' stroke='%23ff5252' stroke-width='1.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="FSM home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#26a69a"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#0d0f13"/></svg>
-      FSM
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="how-it-works.html" aria-current="page" style="color:var(--fg)">How it works</a>
-      <a href="indicator.html">Features</a>
-      <a href="index.html#learn">Learn</a>
-      <a href="index.html#pricing">Pricing</a>
-      <a href="index.html#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary" href="index.html#pricing">Get FSM</a>
-  </div>
-</header>
+<header class="top"><div class="wrap">
+<a class="brand" href="./" aria-label="RSCM home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+<rect x="0.5" y="0.5" width="29" height="29" rx="7" fill="#14161f" stroke="#262a36"/>
+<line x1="8" y1="11" x2="8" y2="21" stroke="#787b86" stroke-width="1.4"/><rect x="6" y="13" width="4" height="6" rx="1" fill="#26a69a"/>
+<line x1="15" y1="5.5" x2="15" y2="19" stroke="#787b86" stroke-width="1.4"/><rect x="13" y="11" width="4" height="5" rx="1" fill="#d1d4dc"/>
+<line x1="15" y1="5.5" x2="11" y2="5.5" stroke="#ffd54f" stroke-width="1.4"/>
+<line x1="22" y1="12" x2="22" y2="25" stroke="#787b86" stroke-width="1.4"/><rect x="20" y="14" width="4" height="9" rx="1" fill="#d1d4dc"/>
+<line x1="19" y1="16.5" x2="26" y2="16.5" stroke="#ff5252" stroke-width="1.6"/></svg><span>RSCM<small>Reversed Swing Continuation Model</small></span></a>
+<nav class="nav" aria-label="Main"><a href="how-it-works.html" aria-current="page">How it works</a><a href="indicator.html">Features</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a class="btn btn-primary" href="./#pricing">Get RSCM</a></nav>
+</div></header>
 <main>
-
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h1>The Fractal Sequence Model, rule by rule.</h1>
-    <p class="lead">FSM checks the same seven rules on every market and timeframe. Below is a real gold setup from November 2026. Press Replay to watch it form, then read each rule.</p>
-    <figure class="chart-frame" style="margin-inline:0;margin-top:40px">
-      <div class="replay" data-fsm-replay><noscript><img src="assets/gold-chart.jpg" alt="Gold 1H chart marked by FSM"></noscript></div>
-    </figure>
-    <p class="chart-cap">Real XAUUSD 1H data, 27 October to 12 November 2026, New York time. The rules are written bearish; bullish is the mirror.</p>
-  </div>
-</section>
-
-<section style="padding-top:24px">
-  <div class="wrap">
-    <ol class="rules">
-      <li><div><h3>Pick the swing timeframe</h3><p>FSM builds candles one step above your chart: 1m → 15m, 15m → H4, 1H → D1, H4 → W1, D1 → M1. Daily candles start at 00:00 New York time, and Sunday evening belongs to Friday's candle, so there are no tiny Sunday candles.</p></div></li>
-      <li><div><h3>C1 and C2: the manipulation</h3><p>C2 trades above the C1 high and into a higher-timeframe point of interest, then closes back inside C1. In the example, C2 ran to 4148.50 and closed at 4114.83, inside C1's 4134.07 high. If C2 sweeps nothing itself, SMT can stand in: the correlated market's C2 swept and closed back inside.</p></div></li>
-      <li><div><h3>CISD: the confirmation</h3><p>On your chart timeframe, the CISD is the opening price of the up-close run that made the high. A candle closing below it confirms the change in delivery. In the example, the 04:00 candle on 10 November closed at 4087.34, below the 4102.08 CISD.</p></div></li>
-      <li><div><h3>SMT: the divergence</h3><p>The correlated market fails to confirm. Gold took its 28 October high in C2; silver did not take its own. FSM picks the pair for you and draws the line.</p></div></li>
-      <li><div><h3>C3: validation</h3><p>Type 1 is valid when C3 continues the move away from C2. Type 2 is valid when C3 closes back inside C1. The candle gets a ✓ on the chart when it confirms.</p></div></li>
-      <li><div><h3>C4 and beyond: delivery</h3><p>Each next candle continues toward the draw on liquidity. Pullbacks into the T-spot end with continuation CISDs, which mark entries along the way.</p></div></li>
-      <li><div><h3>Invalidation</h3><p>The setup ends (✕) only when price trades through the C2 extreme. Until then FSM keeps tracking it, even if an opposite setup starts.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Settings by timeframe</p><h2>The preset sets itself.</h2></div>
-    <div class="table-wrap">
-      <table class="spec">
-        <thead><tr><th>Your chart</th><th>Swing candles</th><th>Preset</th><th>What it draws</th></tr></thead>
-        <tbody>
-          <tr><td>1m to 15m</td><td>15m to H4</td><td>Scalp</td><td>Setups, CISD, T-spot, HTF panel, dealing range, SMT, opens, previous day and week, London and Asia, killzones</td></tr>
-          <tr><td>30m to 1H</td><td>D1</td><td>Intraday</td><td>Setups, CISD, T-spot, HTF panel, dealing range, valid swings, SMT, week open</td></tr>
-          <tr><td>Above 1H</td><td>W1, M1</td><td>Swing</td><td>Setups, CISD, T-spot, HTF panel, dealing range, valid swings, BOS and CHoCH, SMT</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Every module can also be switched on or off by hand. The rules themselves always run.</p>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="closing"><div class="box">
-      <h2>Ready to let FSM mark it for you?</h2>
-      <p class="lead">From $24.99 a month. Works on free TradingView plans. Cancel any time.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="index.html#pricing">See pricing</a><a class="btn btn-ghost" href="index.html#faq">Read the FAQ</a></div>
-    </div></div>
-  </div>
-</section>
+<section class="page-head"><div class="wrap">
+<span class="eyebrow">How it works</span><h1>The Reversed Swing Continuation Model, rule by rule</h1>
+<p class="lede">RSCM checks seven rules on every market and timeframe. The examples are bearish and bullish setups from real 2026 data; the opposite direction is the mirror image.</p></div></section>
+<section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 1 OF 7</span><h2>Pick the swing timeframe</h2><p class="lede" style="font-size:1.03rem">Swing candles are one step above your chart: 1m → 15m, 15m → H4, 1H → D1, H4 → W1, D1 → M1. Daily candles start at 00:00 New York, and Sunday evening belongs to Friday's candle.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-trueday.png" alt="Pick the swing timeframe on a real chart" loading="lazy" width="1600" height="900"><figcaption>Gold 1H, 2–6 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 2 OF 7</span><h2>C1 and C2: the sweep into a POI</h2><p class="lede" style="font-size:1.03rem">C2 trades above C1's high into a higher-timeframe point of interest, then closes back inside C1. In the gold example C2 ran to 4,148.50 and closed at 4,114.83, inside C1's high of 4,134.07. If C2 sweeps nothing, SMT can stand in for the sweep.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-setup.png" alt="C1 and C2: the sweep into a POI on a real chart" loading="lazy" width="1600" height="900"><figcaption>Gold 1H, 6–12 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 3 OF 7</span><h2>CISD: the lower timeframe agrees</h2><p class="lede" style="font-size:1.03rem">On the chart timeframe, the CISD is the open of the up-close run that made the high. A close below it confirms the change in delivery. In the gold example the 04:00 candle on 10 Nov closed at 4,087.34, below the 4,102.08 CISD.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-cisd.png" alt="CISD: the lower timeframe agrees on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 1H, 4–6 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 4 OF 7</span><h2>SMT: the partner market disagrees</h2><p class="lede" style="font-size:1.03rem">The correlated market fails to confirm. One takes its old swing, the other does not. RSCM checks reversal (C1 → C2), C2 → C3 and old-swing SMT automatically.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-smt.png" alt="SMT: the partner market disagrees on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 vs SP500, 5–10 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 5 OF 7</span><h2>C3 validation: Type 1 or Type 2</h2><p class="lede" style="font-size:1.03rem">Type 1 is valid when C3 continues away from C2. Type 2 is valid when C3 closes back inside C1. A ✓ marks the confirming candle.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-type2.png" alt="C3 validation: Type 1 or Type 2 on a real chart" loading="lazy" width="1600" height="900"><figcaption>EURUSD 1H, 3–6 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 6 OF 7</span><h2>C4 and beyond: wick zones and continuation CISDs</h2><p class="lede" style="font-size:1.03rem">Each new swing candle continues toward the draw on liquidity. Pullbacks into the wick zone end with continuation CISDs: the later entries in the same direction.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-wickzone.png" alt="C4 and beyond: wick zones and continuation CISDs on a real chart" loading="lazy" width="1600" height="900"><figcaption>DXY 1H, 27 Oct – 2 Nov 2026. Past example, for education.</figcaption></figure>
+</div></section><section><div class="wrap fsec">
+<div class="txt"><span class="step-no">RULE 7 OF 7</span><h2>Invalidation</h2><p class="lede" style="font-size:1.03rem">The setup ends with a ✕ only when price trades through the C2 extreme. Tracking continues even if an opposite setup starts.</p></div>
+<figure class="pane" style="margin:0"><img src="assets/f-invalid.png" alt="Invalidation on a real chart" loading="lazy" width="1600" height="900"><figcaption>NAS100 1H, 6–8 Oct 2026. Past example, for education.</figcaption></figure>
+</div></section>
+<section><div class="wrap"><div class="head"><h2>Presets by chart timeframe</h2><p class="lede">The rules always run. Presets only decide what is drawn, and every module can be switched on or off by hand.</p></div>
+<div class="tbl-wrap"><table><thead><tr><th>Preset</th><th>Chart</th><th>Swing candles</th><th>Drawn by default</th></tr></thead><tbody>
+<tr><td><b>Scalp</b></td><td class="mono">1m – 15m</td><td class="mono">15m – H4</td><td>Setups, CISD, wick zones, HTF panel, dealing range, SMT, opens, previous day / week, London and Asia, killzones</td></tr>
+<tr><td><b>Intraday</b></td><td class="mono">30m – 1H</td><td class="mono">D1</td><td>Setups, CISD, wick zones, HTF panel, dealing range, valid swings, SMT, week open</td></tr>
+<tr><td><b>Swing</b></td><td class="mono">H4 and up</td><td class="mono">W1 · M1</td><td>Setups, CISD, wick zones, HTF panel, dealing range, valid swings, BOS / CHoCH, SMT</td></tr>
+</tbody></table></div></div></section>
+<section class="close"><div class="wrap"><div class="box"><div><h2>Let RSCM check the rules for you</h2><p class="muted">From $24.99 a month. Works on free TradingView plans. Cancel any time.</p></div>
+<div class="cta-row"><a class="btn btn-primary" href="./#pricing">See pricing</a><a class="btn btn-ghost" href="indicator.html">See every feature</a></div></div></div></section>
 </main>
-<footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="indicator.html">Features</a><a href="index.html#pricing">Pricing</a>
-      <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="risk.html">Risk disclaimer</a>
-    </div>
-    <p class="risk"><strong style="color:var(--muted)">Risk disclaimer.</strong> Trading carries a high risk of loss. FSM is a charting and education tool, not financial advice. Past results and chart examples do not guarantee future results.</p>
-    <p>© 2026 FSM · Fractal Sequence Model. TradingView is a trademark of TradingView, Inc. FSM is not affiliated with TradingView.</p>
-  </div>
-</footer>
-<script src="assets/xau-replay-data.js"></script>
-<script src="assets/fsm-replay.js"></script>
+<footer><div class="wrap">
+<nav aria-label="Footer"><a href="./">Home</a><a href="how-it-works.html">How it works</a><a href="indicator.html">Features</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="risk.html">Risk disclaimer</a></nav>
+<p class="risk"><strong>Risk disclaimer.</strong> Trading forex, metals, indices, futures and crypto carries a high risk of loss and is not suitable for everyone. You can lose more than you deposit on leveraged products. RSCM is a charting and education tool. It does not give financial advice, trade signals to copy or any promise of profit. Every chart on this site is a real past example for education only. Past price behaviour does not guarantee future results. <a href="risk.html">Read the full disclaimer</a>.</p>
+<p>© 2026 RSCM · Reversed Swing Continuation Model · RSCM-Trading Academy. TradingView is a trademark of TradingView, Inc. RSCM is an independent indicator and is not affiliated with or endorsed by TradingView.</p>
+</div></footer>
 </body>
 </html>
