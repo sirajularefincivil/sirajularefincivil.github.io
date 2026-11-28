@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FSM Indicator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="FSM (Fractal Sequence Model) marks the C1 to C4 swing-candle sequence, CISD and SMT on your TradingView chart as it happens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a chart terminal. Dark trading-desk ground, one wide chart as the hero, content in a 1120px column. */
+:root {
+  --bg: #0d0f13;
+  --panel: #14171d;
+  --panel-2: #1a1e26;
+  --line: #262b35;
+  --fg: #e8e9ec;
+  --muted: #9aa1ad;
+  --dim: #6b7280;
+  --bull: #26a69a;      /* TradingView up-candle teal = brand accent */
+  --bull-ink: #0d0f13;
+  --bear: #ef5350;      /* TradingView down-candle red */
+  --c2: #f0b429;        /* the manipulation candle */
+  --smt: #f59e0b;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 17px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--bull); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  max-width: var(--wrap); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -0.01em; }
+h3 { font-size: 19px; font-weight: 600; }
+p { margin: 0; }
+.eyebrow {
+  font: 500 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bull);
+}
+.lead { color: var(--muted); font-size: 18px; max-width: 62ch; }
+section { padding-block: 96px; }
+.section-head { display: grid; gap: 14px; margin-bottom: 48px; max-width: 720px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none;
+  border: 1px solid transparent; transition: background .15s, border-color .15s, transform .15s;
+}
+.btn-primary { background: var(--bull); color: var(--bull-ink); }
+.btn-primary:hover { background: #2fbdb0; }
+.btn-ghost { border-color: var(--line); color: var(--fg); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: rgba(13, 15, 19, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 18px/1 var(--font-mono); letter-spacing: 0.08em; }
+.logo svg { width: 24px; height: 24px; }
+nav.main { display: flex; gap: 26px; margin-left: auto; }
+nav.main a { text-decoration: none; color: var(--muted); font-size: 15px; }
+nav.main a:hover { color: var(--fg); }
+header.site .btn { padding: 10px 16px; font-size: 14px; }
+@media (max-width: 760px) { nav.main { display: none; } header.site .btn { margin-left: auto; } }
+
+/* Hero */
+.hero { padding-block: 72px 40px; }
+.hero-grid { display: grid; gap: 22px; max-width: 820px; }
+.hero h1 { font-size: clamp(38px, 6.4vw, 66px); font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--bull); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--dim); font: 500 13px/1.4 var(--font-mono); }
+.trust span::before { content: "◆ "; color: var(--bull); }
+.chart-frame {
+  margin-top: 56px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0b0c10;
+  box-shadow: 0 30px 80px -30px rgba(38, 166, 154, 0.25);
+}
+.chart-bar {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line);
+  font: 500 12px/1 var(--font-mono); color: var(--muted); background: var(--panel);
+}
+.chart-bar .dots { display: flex; gap: 6px; }
+.chart-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.chart-bar b { color: var(--fg); font-weight: 600; }
+.chart-cap { color: var(--dim); font-size: 14px; margin-top: 14px; }
+.chart-bar { display: none; }
+
+
+/* Chart replay */
+.replay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; font-family: var(--font-mono); }
+.rp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+.rp-sym { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rp-sym b { font: 600 18px var(--font-sans); color: var(--fg); letter-spacing: .02em; }
+.rp-sym span { color: var(--muted); font-size: 13px; }
+.rp-time { font-size: 12px; color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-variant-numeric: tabular-nums; }
+.rp-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.rp-chart { min-width: 0; }
+.rp-main { display: block; width: 100%; height: 520px; }
+.rp-side { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.rp-panel { padding: 14px 14px 6px; }
+.rp-cap { color: var(--muted); font-size: 11px; letter-spacing: .1em; margin: 0 0 4px; }
+.rp-daily { display: block; width: 100%; height: 300px; }
+.rp-card { border-top: 1px solid var(--line); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.rp-card-h { display: flex; align-items: center; gap: 10px; }
+.rp-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bull); color: var(--bull-ink); font-weight: 700; font-size: 12px; flex: none; }
+.rp-title { font: 600 17px var(--font-sans); color: var(--fg); }
+.rp-text { color: var(--muted); font: 400 14.5px/1.55 var(--font-sans); min-height: 4.6em; }
+.rp-ctrl { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--panel); }
+.rp-ctrl button { font: 500 12px var(--font-mono); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; cursor: pointer; white-space: nowrap; }
+.rp-ctrl button:hover { color: var(--fg); border-color: var(--muted); }
+.rp-ctrl .rp-play { color: var(--bull-ink); background: var(--bull); border-color: var(--bull); font-weight: 600; min-width: 92px; }
+.rp-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.rp-steps button.on { color: var(--fg); border-color: #3a414e; }
+.rp-steps button[aria-current="step"] { border-color: var(--bull); color: var(--bull); }
+@media (max-width: 900px) {
+  .rp-body { grid-template-columns: minmax(0, 1fr); }
+  .rp-side { border-left: 0; border-top: 1px solid var(--line); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .rp-card { border-top: 0; border-left: 1px solid var(--line); }
+  .rp-main { height: 420px; }
+  .rp-daily { height: 220px; }
+}
+@media (max-width: 600px) {
+  .rp-side { grid-template-columns: minmax(0, 1fr); }
+  .rp-card { border-left: 0; border-top: 1px solid var(--line); }
+  .rp-main { height: 340px; }
+  .rp-daily { height: 180px; }
+}
+
+/* Sequence */
+.seq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .seq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .seq { grid-template-columns: minmax(0, 1fr); } }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+.step .tag { display: flex; align-items: center; gap: 10px; font: 600 13px/1 var(--font-mono); }
+.step .tag .n {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--fg);
+}
+.step .tag .c { color: var(--muted); letter-spacing: .06em; }
+.step:nth-child(1) .n { border-color: var(--c2); color: var(--c2); }
+.step:nth-child(2) .n { border-color: var(--fg); }
+.step:nth-child(3) .n { border-color: var(--bear); color: var(--bear); }
+.step:nth-child(4) .n { border-color: var(--bull); color: var(--bull); }
+.step p { color: var(--muted); font-size: 15.5px; }
+.candles { height: 54px; }
+
+/* Features */
+.feat-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 900px) { .feat-layout { grid-template-columns: minmax(0, 1fr); } }
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+@media (max-width: 560px) { .feats { grid-template-columns: minmax(0, 1fr); } }
+.feat { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.feat h3 { font-size: 17px; }
+.feat p { color: var(--muted); font-size: 15px; }
+.feat code { font: 500 13px var(--font-mono); color: var(--fg); }
+.side-shot { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.side-shot img { border-radius: 8px; }
+.side-shot p { color: var(--muted); font-size: 14px; }
+
+/* Markets */
+.markets { border-block: 1px solid var(--line); background: var(--panel); padding-block: 40px; }
+.markets .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: center; }
+@media (max-width: 820px) { .markets .wrap { grid-template-columns: minmax(0, 1fr); } }
+.pairs { display: flex; flex-wrap: wrap; gap: 10px; }
+.pair { font: 500 14px/1 var(--font-mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); white-space: nowrap; }
+.pair i { font-style: normal; color: var(--smt); padding-inline: 6px; }
+
+/* Learn */
+.books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .books { grid-template-columns: minmax(0, 1fr); } }
+.book {
+  border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 10px; align-content: start;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+}
+.book .vol { font: 500 12px/1 var(--font-mono); color: var(--dim); letter-spacing: .1em; }
+.book p { color: var(--muted); font-size: 14.5px; }
+.soon { justify-self: start; font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--c2); border: 1px solid rgba(240,180,41,.4); padding: 6px 8px; border-radius: 6px; }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 1fr); max-width: 520px; } }
+@media (max-width: 700px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.plan { border: 1px solid var(--line); border-radius: 14px; padding: 30px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); position: relative; }
+.plan.best { border-color: var(--bull); }
+.plan .badge { position: absolute; top: -12px; right: 24px; background: var(--bull); color: var(--bull-ink); font: 600 12px/1 var(--font-mono); padding: 7px 10px; border-radius: 6px; }
+.price { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.price b { font-size: 46px; font-weight: 700; letter-spacing: -0.02em; }
+.price span { color: var(--muted); }
+.plan .bill { color: var(--dim); font-size: 14px; margin-top: -10px; }
+.plan .btn { margin-top: auto; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+.plan li { display: flex; gap: 10px; }
+.plan li::before { content: "✓"; color: var(--bull); font-weight: 700; }
+.plan-note { color: var(--dim); font-size: 14px; margin-top: 20px; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; max-width: 820px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font: 400 24px var(--font-mono); color: var(--muted); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--muted); padding-bottom: 22px; max-width: 70ch; }
+
+/* Closing + footer */
+.closing { text-align: left; }
+.closing .box { border: 1px solid var(--line); border-radius: 16px; padding: clamp(28px, 5vw, 56px); display: grid; gap: 18px; background: radial-gradient(120% 140% at 100% 0%, rgba(38,166,154,.16), transparent 60%), var(--panel); }
+footer { border-top: 1px solid var(--line); padding-block: 48px 56px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: grid; gap: 22px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+footer .links a { text-decoration: none; color: var(--muted); }
+footer .links a:hover { color: var(--fg); }
+footer .risk { max-width: 90ch; line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FSM home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#26a69a"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#0d0f13"/></svg>
+      FSM
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#indicator">Indicator</a>
+      <a href="#learn">Learn</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#pricing">Get FSM</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <p class="eyebrow">Fractal Sequence Model · TradingView indicator</p>
+      <h1>See the sequence <em>before</em> the move.</h1>
+      <p class="lead">FSM reads the higher-timeframe candles, finds the sweep, the close back inside, the CISD and the SMT, and marks every step on your TradingView chart as it happens. From C1 to the draw on liquidity.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Get FSM from $24.99 a month</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="trust">
+        <span>Works on free TradingView plans</span>
+        <span>No repaint</span>
+        <span>Alerts for every step</span>
+      </div>
+    </div>
+
+    <figure class="chart-frame" style="margin-inline:0">
+      <div class="replay" data-fsm-replay>
+        <noscript><img src="assets/gold-chart.jpg" alt="Gold 1H chart marked by FSM"></noscript>
+      </div>
+    </figure>
+    <p class="chart-cap">Real XAUUSD 1H data, 27 October to 12 November 2026, New York time. Press Replay to watch the setup form candle by candle.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, the same on every market and timeframe.</h2>
+      <p class="lead">FSM builds the swing candles one timeframe above your chart (1H chart → daily candles) and checks each rule in order. Shown bearish here; bullish is the mirror.</p>
+    </div>
+    <ol class="seq" style="list-style:none;margin:0;padding:0">
+      <li class="step">
+        <div class="tag"><span class="n">1</span><span class="c">C1 → C2 · SWEEP</span></div>
+        <h3>C2 takes the C1 high</h3>
+        <p>Price runs the liquidity above C1 and trades into a higher-timeframe point of interest: an FVG, an order block, an old swing high.</p>
+      </li>
+      <li class="step">
+        <div class="tag"><span class="n">2</span><span class="c">C2 · CLOSE INSIDE</span></div>
+        <h3>C2 closes back inside</h3>
+        <p>The run above C1 fails and C2 closes back inside its range. That was a manipulation, not a breakout.</p>
+      </li>
+      <li class="step">
+        <div class="tag"><span class="n">3</span><span class="c">CISD + SMT</span></div>
+        <h3>The lower timeframe confirms</h3>
+        <p>A change in state of delivery (CISD) closes on your chart, while the correlated market fails to confirm the high (SMT).</p>
+      </li>
+      <li class="step">
+        <div class="tag"><span class="n">4</span><span class="c">C3 → C4 · DELIVERY</span></div>
+        <h3>Price delivers to the draw</h3>
+        <p>C3 and C4 expand toward the opposite liquidity. FSM tracks each candle until the target, or marks ✕ if the C2 high breaks.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="indicator" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The indicator</p>
+      <h2>Everything the model needs, drawn on one chart.</h2>
+    </div>
+    <div class="feat-layout">
+      <div class="feats">
+        <div class="feat">
+          <h3>C1 to C4 setups</h3>
+          <p>Type 1 and Type 2 setups, numbered on the chart, with a live candle tracker. A valid setup runs until it is invalidated.</p>
+        </div>
+        <div class="feat">
+          <h3>CISD with projections</h3>
+          <p>Setup, SMT and continuation CISDs, with expansion targets projected from the CISD level.</p>
+        </div>
+        <div class="feat">
+          <h3>Automatic SMT</h3>
+          <p>FSM finds the correlated market for your symbol on any broker feed and draws the divergence when it fails to confirm.</p>
+        </div>
+        <div class="feat">
+          <h3>Higher-timeframe POIs</h3>
+          <p>FVG, IFVG, BPR, rejection blocks, breakers, mitigation blocks and volume imbalances. C2 only counts when it trades into one.</p>
+        </div>
+        <div class="feat">
+          <h3>Market structure</h3>
+          <p>BOS and CHoCH from valid swings, confirmed by liquidity sweep and retrace, with BOS SMT from the correlated market.</p>
+        </div>
+        <div class="feat">
+          <h3>Dealing range and alerts</h3>
+          <p>Premium, discount and equilibrium at a glance. One TradingView alert covers every setup, CISD and invalidation.</p>
+        </div>
+      </div>
+      <aside class="side-shot">
+        <img src="assets/daily-candles.jpg" width="430" height="600" alt="The FSM higher-timeframe panel: daily candles 2 to 12 November labelled C1, C2, C3, C4 and C5." loading="lazy">
+        <p>The HTF panel shows the swing candles beside price, so you always know which candle you are trading in.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="markets">
+  <div class="wrap">
+    <div style="display:grid;gap:8px">
+      <p class="eyebrow">Markets</p>
+      <p style="font-size:19px;font-weight:600">Forex, metals, indices, futures, crypto and stocks.</p>
+      <p style="color:var(--muted);font-size:15px">SMT pairs are chosen for you. Set your own if you prefer.</p>
+    </div>
+    <div class="pairs" aria-label="Example SMT pairs">
+      <span class="pair">XAUUSD<i>↔</i>XAGUSD</span>
+      <span class="pair">NQ<i>↔</i>ES</span>
+      <span class="pair">EURUSD<i>↔</i>DXY</span>
+      <span class="pair">GBPUSD<i>↔</i>EURUSD</span>
+      <span class="pair">BTC<i>↔</i>ETH</span>
+      <span class="pair">DAX<i>↔</i>EU50</span>
+      <span class="pair">WTI<i>↔</i>BRENT</span>
+    </div>
+  </div>
+</div>
+
+<section id="learn">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Learn free</p>
+      <h2>Learn the concepts first, for free.</h2>
+      <p class="lead">Four free books with real chart examples, a checklist and a one-page summary in each. Available soon on Whop.</p>
+    </div>
+    <div class="books">
+      <article class="book"><span class="vol">BOOK 1</span><h3>Liquidity</h3><p>Where stops rest, and why price goes to take them.</p><span class="soon">Coming soon</span></article>
+      <article class="book"><span class="vol">BOOK 2</span><h3>PD arrays</h3><p>FVGs, order blocks, breakers and when each one matters.</p><span class="soon">Coming soon</span></article>
+      <article class="book"><span class="vol">BOOK 3</span><h3>Time and price</h3><p>Swing candles, true-day opens and the sessions.</p><span class="soon">Coming soon</span></article>
+      <article class="book"><span class="vol">BOOK 4</span><h3>CISD and SMT</h3><p>The two confirmations FSM is built on.</p><span class="soon">Coming soon</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Pricing</p>
+      <h2>One indicator. Three ways to pay.</h2>
+      <p class="lead">All plans include the full indicator and every update. Buy on Whop, enter your TradingView username, and FSM is added to your account as an invite-only script.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly</h3>
+        <div class="price"><b>$29.99</b><span>/ month</span></div>
+        <p class="bill">Billed monthly</p>
+        <ul>
+          <li>Full FSM indicator on TradingView</li>
+          <li>Every future update</li>
+          <li>Alerts for setups, CISD and invalidations</li>
+          <li>Cancel any time</li>
+        </ul>
+        <!-- TODO: replace href with the Whop monthly checkout link -->
+        <a class="btn btn-ghost" href="#pricing">Choose monthly</a>
+      </div>
+      <div class="plan">
+        <span class="badge" style="background:var(--panel-2);color:var(--fg);border:1px solid var(--line)">SAVE 8%</span>
+        <h3>Quarterly</h3>
+        <div class="price"><b>$27.49</b><span>/ month</span></div>
+        <p class="bill">Billed $82.47 every 3 months</p>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>$7.50 less per quarter than monthly</li>
+          <li>Locked price for the quarter</li>
+          <li>Cancel any time</li>
+        </ul>
+        <!-- TODO: replace href with the Whop quarterly checkout link -->
+        <a class="btn btn-ghost" href="#pricing">Choose quarterly</a>
+      </div>
+      <div class="plan best">
+        <span class="badge">SAVE 17%</span>
+        <h3>Yearly</h3>
+        <div class="price"><b>$24.99</b><span>/ month</span></div>
+        <p class="bill">Billed $299.88 once a year</p>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>$60 less than paying monthly</li>
+          <li>Locked price for the year</li>
+          <li>Cancel any time</li>
+        </ul>
+        <!-- TODO: replace href with the Whop yearly checkout link -->
+        <a class="btn btn-primary" href="#pricing">Choose yearly</a>
+      </div>
+    </div>
+    <p class="plan-note">No free trial. Start with the free books to learn the concepts first.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions traders ask.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need a paid TradingView plan?</summary>
+        <p>No. FSM runs on every TradingView plan, including the free Basic plan.</p>
+      </details>
+      <details>
+        <summary>How do I get access after paying?</summary>
+                <p>Subscribe on Whop and enter your TradingView username at checkout. FSM is an invite-only script, and it is added to your TradingView account, usually within 12 to 48 hours of purchase. Then open any chart, go to Indicators → Invite-only scripts, and add FSM.</p>
+      </details>
+      <details>
+        <summary>Does it repaint?</summary>
+        <p>No. FSM confirms setups on closed candles and does not change them afterwards. It alerts you when a setup is detected, and it marks the setup with ✕ and alerts you when it is cancelled, so the chart always shows what really happened.</p>
+      </details>
+      <details>
+        <summary>Which markets and timeframes does it work on?</summary>
+        <p>Forex, metals, indices, futures, crypto and stocks, on any timeframe. The presets set themselves by timeframe: Scalp up to 15 minutes, Intraday up to 1 hour, Swing above.</p>
+      </details>
+      <details>
+        <summary>Can I cancel any time?</summary>
+        <p>Yes. Cancel from your Whop account whenever you like. Your access stays active until the end of the period you have paid for.</p>
+      </details>
+      <details>
+        <summary>Is there a free trial?</summary>
+        <p>No. FSM is offered as paid plans only. The free books teach every concept the indicator uses, so you can learn first and decide after.</p>
+      </details>
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>No. FSM is a charting and education tool. You make your own trading decisions. Please read the risk disclaimer below.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" style="padding-top:0">
+  <div class="wrap">
+    <div class="box">
+      <h2>Stop hunting for the setup. Let FSM mark it.</h2>
+      <p class="lead">Learn the concepts with the free books, then let the indicator do the marking on every chart you open.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Get FSM</a>
+        <a class="btn btn-ghost" href="#learn">Free books</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FSM home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#26a69a"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#0d0f13"/></svg>
+      FSM
+    </a>
+    <!-- TODO: link Terms, Privacy, Refund pages (step 5) and YouTube / Discord / Telegram / contact email when ready -->
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#indicator">Indicator</a>
+      <a href="#learn">Learn</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p class="risk"><strong style="color:var(--muted)">Risk disclaimer.</strong> Trading forex, futures, CFDs, crypto and stocks carries a high risk of loss and is not suitable for everyone. FSM is a charting and education tool. It does not give financial advice, and its marks are not signals to follow without your own judgement. Past results and chart examples do not guarantee future results. Only trade money you can afford to lose.</p>
+    <p>© 2026 FSM · Fractal Sequence Model. TradingView is a trademark of TradingView, Inc. FSM is not affiliated with TradingView.</p>
+  </div>
+</footer>
+
+<script src="assets/xau-replay-data.js"></script>
+<script src="assets/fsm-replay.js"></script>
+</body>
+</html>
