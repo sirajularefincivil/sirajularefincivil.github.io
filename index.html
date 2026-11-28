@@ -27,17 +27,23 @@
 </div></header>
 <main>
 
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">
-<span class="eyebrow">TradingView indicator · invite-only</span>
-<h1>See the sequence <span class="seq">before</span> the move.</h1>
-<p class="lede">RSCM marks the higher-timeframe swing sequence on your chart: C1, the C2 sweep, the CISD that confirms it, and every candle that continues. With SMT, wick zones and alerts, on any market.</p>
+<section class="hero"><div class="wrap">
+<div class="hero-top">
+<div class="hero-copy"><span class="eyebrow">TradingView indicator · invite-only</span>
+<h1>See the sequence <span class="seq">before</span> the move.</h1></div>
+<div class="hero-copy"><p class="lede">RSCM marks the higher-timeframe swing sequence on your chart: C1, the C2 sweep, the CISD that confirms it, and every candle that continues. With SMT, wick zones and alerts, on any market.</p>
 <div class="cta-row"><a class="btn btn-primary" href="#pricing">Get RSCM from $24.99/month</a><a class="btn btn-ghost" href="how-it-works.html">See how it works</a></div>
-<ul class="facts"><li>Works on free TradingView plans</li><li>Confirms on closed candles</li><li>One alert for every event</li></ul>
+<ul class="facts"><li>Works on free TradingView plans</li><li>Confirms on closed candles</li><li>One alert for every event</li></ul></div>
 </div>
-<figure class="pane" style="margin:0"><div class="pane-bar"><i></i><i></i><i></i>XAUUSD · 1H · RSCM<span>real data</span></div>
-<img src="assets/f-setup.png" alt="A bearish RSCM setup on gold, 6 to 12 November 2026: C1, C2 sweep, CISD, then C3, C4 and C5 confirmed" width="1600" height="900">
-<figcaption>Gold, 6–12 Nov 2026. C2 swept the C1 high, the CISD at 4,102.08 confirmed, and C3 to C5 followed. Past example, for education.</figcaption></figure>
+<figure class="pane replay" id="replay" style="margin:0">
+<div class="pane-bar"><i></i><i></i><i></i>XAUUSD · 1H · swing D1 · RSCM<span class="rp-clock mono">Fri 06 Nov 00:00 NY</span></div>
+<div class="rp-body"><div class="rp-stage"><canvas role="img" aria-label="Animated replay of a bearish RSCM setup on gold, 6 to 12 November 2026: C1, C2 sweep with silver SMT, CISD, then C3, C4 and C5 lower, with the daily panel and status table updating."></canvas>
+<div class="status rp-status" aria-live="off"></div></div>
+<div class="rp-foot"><div class="rp-capwrap"><span class="rp-step mono">▶</span><p class="rp-cap">Replay of a real setup: gold, 1H, with daily swing candles.</p></div>
+<div class="rp-ctrl"><button class="btn btn-ghost rp-play" type="button" id="rp-play">❚❚ Pause</button><button class="btn btn-ghost rp-restart" type="button" id="rp-restart">↺ Replay</button></div></div>
+<div class="rp-progress" aria-hidden="true"><i></i></div></div>
+<figcaption>Gold, 6–12 Nov 2026, replayed bar by bar from real data with the indicator's rules. Past example, for education. Not a forecast or a record of results.</figcaption></figure>
+<script src="assets/hero-replay.js"></script><script src="assets/hero.js"></script>
 </div></section>
 
 <section id="how"><div class="wrap">

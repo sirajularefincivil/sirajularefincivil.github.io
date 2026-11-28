@@ -197,6 +197,32 @@ footer nav a { color: var(--muted); }
   .status { max-width: 100%; }
 }
 
+/* animated replay (home hero) */
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: end; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.replay { box-shadow: 0 30px 80px -40px rgba(38, 166, 154, .35); }
+.rp-body { position: relative; }
+.rp-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.rp-stage canvas { display: block; width: 100%; }
+.rp-status { font-size: .74rem; border: 0; border-left: 1px solid var(--line); border-radius: 0; max-width: none; align-self: stretch; }
+.rp-status .row { padding: .36rem .65rem; }
+.rp-status .chips span { padding: .32rem .65rem; }
+.rp-status .bias span:last-child { font-weight: 600; font-size: .7rem; }
+.rp-foot { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; padding: .75rem .9rem; border-top: 1px solid var(--line); }
+.rp-capwrap { display: flex; gap: .75rem; align-items: center; min-width: 0; flex: 1 1 340px; }
+.rp-step { flex: none; font-size: .78rem; font-weight: 700; color: var(--ink); background: var(--up); border-radius: 5px; padding: .3rem .5rem; min-width: 3.4rem; text-align: center; }
+.rp-cap { font-weight: 500; font-size: .98rem; min-width: 0; }
+.rp-capwrap.flash .rp-cap { animation: rpIn .45s ease-out; }
+@keyframes rpIn { from { opacity: .15; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.rp-ctrl { display: flex; gap: .5rem; }
+.rp-ctrl .btn { padding: .5rem .8rem; font-size: .86rem; font-family: var(--f-mono); }
+.rp-progress { height: 3px; background: var(--line); }
+.rp-progress i { display: block; height: 100%; width: 0; background: var(--up); }
+@media (max-width: 960px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .rp-stage { grid-template-columns: minmax(0, 1fr); }
+  .rp-status { border-left: 0; border-top: 1px solid var(--line); }
+}
+
 /* Legal pages (terms, privacy, refund) */
 .legal-body { display: grid; gap: .9rem; color: var(--muted); }
 .legal-body h2 { color: var(--text); font-size: 1.15rem; margin-top: 1rem; }
