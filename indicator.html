@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indicator · FSM</title>
+<meta name="description" content="Every feature of the FSM TradingView indicator: C1 to C5 setups, CISD, T-spot, SMT, HTF POIs, market structure, alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="FSM home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12Z" fill="#26a69a"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#0d0f13"/></svg>
+      FSM
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="indicator.html" aria-current="page" style="color:var(--fg)">Indicator</a>
+      <a href="index.html#learn">Learn</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="index.html#pricing">Get FSM</a>
+  </div>
+</header>
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">The indicator</p>
+    <h1>Every rule of the model, drawn on your chart.</h1>
+    <p class="lead">FSM v6.53 runs on TradingView. It builds the higher-timeframe candles, checks each rule of the sequence, and shows you where the setup stands, all on one chart.</p>
+    <figure class="shot wide"><img src="assets/shot-full.jpg" width="1812" height="825" alt="FSM on a TradingView XAUUSD 1H chart: C1 to C5 labels, red CISD lines, grey T-spot boxes, the silver SMT line, the dealing range levels, the daily candle panel and the status table." loading="eager"><figcaption>FSM on XAUUSD 1H in TradingView, 12 November 2026. Daily swing candles start at 00:00 New York.</figcaption></figure>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">Status table</p>
+      <h2>The whole setup in one glance.</h2>
+      <p>The table in the corner tells you the direction, the setup type, which candle you are in and how far price has expanded. Below it, every rule gets a tick or a dash, with a score out of 7.</p>
+      <ul class="ticks">
+        <li><b>POI</b> C2 traded into a higher-timeframe point of interest</li>
+        <li><b>Sweep</b> C2 took the C1 high or low</li>
+        <li><b>CISD</b> the lower timeframe changed delivery</li>
+        <li><b>SMT</b> the correlated market failed to confirm</li>
+        <li><b>T-spot, EQ, IFVG</b> the entry zone, the equilibrium and the inverted FVG</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="assets/shot-status.png" width="560" height="372" alt="FSM status table: Bearish, Type 1, C2 closure, reached -5.2; C2, C3 and C4 ticked, C5 now; rules POI swing high, sweep, CISD, SMT silver, T-spot and EQ held ticked, IFVG none, score 6 of 7." loading="lazy"><figcaption>The status table for the XAUUSD setup: 6 of 7 rules met.</figcaption></figure>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap split rev">
+    <div class="copy">
+      <p class="eyebrow">C1 to C5 setups and the HTF panel</p>
+      <h2>Always know which candle you are trading in.</h2>
+      <p>FSM picks the swing timeframe one step above your chart (15m → H4, 1H → D1, H4 → W1) and draws those candles beside price, numbered C1, C2, C3 as the setup forms. A tick on C3 or C4 means that candle confirmed the move.</p>
+      <p>Type 1 and Type 2 setups, outside C2s and hidden opposite setups are all tracked. A valid setup runs until price trades through the C2 extreme, and then it is marked ✕.</p>
+    </div>
+    <figure class="shot"><img src="assets/shot-panel.jpg" width="275" height="700" alt="FSM higher-timeframe panel of daily candles from 30 October to 12 November, labelled C1 on 6 November, C2 on 9 November, then C3, C4 and C5." loading="lazy"><figcaption>The daily candle panel: C2 swept the C1 high and closed back inside.</figcaption></figure>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">CISD and T-spot</p>
+      <h2>Entries on the lower timeframe, mapped for you.</h2>
+      <p>The red lines are CISDs: the opening price of the run that made the high. When a candle closes through it, delivery has changed. The first CISD confirms the setup; continuation CISDs mark each pullback after it.</p>
+      <p>The grey boxes are T-spots, the zone between the previous swing candle's close and its equilibrium, where price tends to pull back before the next leg.</p>
+    </div>
+    <figure class="shot"><img src="assets/shot-cisd.jpg" width="442" height="720" alt="Close-up of FSM on gold from 9 to 12 November: red CISD lines at each pullback, grey T-spot boxes for C4 and C5, dealing range levels 100, 75, 50, 25 and 0." loading="lazy"><figcaption>C3 to C5 on gold: continuation CISDs and T-spots on the way to 0 DRT.</figcaption></figure>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div class="copy" style="max-width:720px">
+      <p class="eyebrow">SMT</p>
+      <h2>See when the correlated market refuses to follow.</h2>
+      <p>FSM finds the right pair for your symbol on any broker feed: gold and silver, NQ and ES, EURUSD and DXY, BTC and ETH. When gold takes a high and silver does not, the orange line shows it.</p>
+    </div>
+    <figure class="shot"><img src="assets/shot-smt.jpg" width="902" height="350" alt="FSM SMT line in orange from the 28 October high to the 9 November C2 high on gold, labelled silver." loading="lazy"><figcaption>Gold took its 28 October high in C2. Silver did not.</figcaption></figure>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Also included</p><h2>Everything else the model uses.</h2></div>
+    <div class="feats">
+      <div class="feat"><h3>Higher-timeframe POIs</h3><p>FVG, IFVG, BPR, swing highs and lows, rejection blocks, breakers, mitigation blocks, volume imbalances and all-time highs and lows.</p></div>
+      <div class="feat"><h3>Market structure</h3><p>Valid swings by a body-close rule. BOS needs a liquidity sweep and a 50% retrace; CHoCH needs a CISD. BOS SMT from the correlated market.</p></div>
+      <div class="feat"><h3>Dealing range and OTE</h3><p>100, 75, 50, 25 and 0 levels of the swing-timeframe range, premium and discount boxes, and an optional OTE zone.</p></div>
+      <div class="feat"><h3>Levels and sessions</h3><p>Week and day opens, previous day and week highs and lows, London and Asia ranges and killzones. Levels far from price hide themselves.</p></div>
+      <div class="feat"><h3>Alerts</h3><p>One TradingView alert covers a valid setup, the setup CISD, continuation CISDs, invalidation, max expansion, and BOS or CHoCH.</p></div>
+      <div class="feat"><h3>Presets and themes</h3><p>Scalp, Intraday, Swing, Structure only and Candles only. The theme follows your chart, light or dark.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="closing"><div class="box">
+      <h2>Ready to let FSM mark it for you?</h2>
+      <p class="lead">From $24.99 a month. Works on free TradingView plans. Cancel any time.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="index.html#pricing">See pricing</a><a class="btn btn-ghost" href="index.html#faq">Read the FAQ</a></div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="indicator.html">Indicator</a><a href="index.html#pricing">Pricing</a>
+      <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="risk.html">Risk disclaimer</a>
+    </div>
+    <p class="risk"><strong style="color:var(--muted)">Risk disclaimer.</strong> Trading carries a high risk of loss. FSM is a charting and education tool, not financial advice. Past results and chart examples do not guarantee future results.</p>
+    <p>© 2026 FSM · Fractal Sequence Model. TradingView is a trademark of TradingView, Inc. FSM is not affiliated with TradingView.</p>
+  </div>
+</footer>
+
+</body>
+</html>
