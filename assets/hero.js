@@ -11,7 +11,7 @@
     wick: "#787b86", bear: "#ff6b6b", cisd: "#ff5252", liq: "#ffd54f", smt: "#ffb74d", drt: "#6f7482", vhi: "#ef5350", vlo: "#26a69a",
     zone: "rgba(149,152,161,.13)", proj: "#5d6372", poi: "#ef5350" };
   var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace', SANS = 'Inter, system-ui, sans-serif';
-  var N = D.bars.length, START = 150, END = N - 1, Y0 = 3838, Y1 = 4172;
+  var N = D.bars.length, START = 150, END = D.end != null ? D.end : N - 1, Y0 = 3838, Y1 = 4172;
   var cand = {}; D.candles.forEach(function (c) { cand[c.label || c.n] = c; });
   var byN = D.candles;
   // C4 wick zone first tap (the status table ticks "Wick zone" there)
@@ -27,8 +27,7 @@
     { at: D.cisd.bar, t: "Close below the CISD at " + f2(D.cisd.level) + ". The bearish setup is valid." },
     { at: C3.b1, t: "C3 ✓ closes lower: Type 1. Pullbacks end with continuation CISDs." },
     { at: tapBar, t: "Price pulls back into C4's wick zone, then continues." },
-    { at: D.maxhit, t: "Max expansion: price reaches the −4.5 projection of the leg." },
-    { at: END, t: "C5 ✓ closes. The move reached −5.2 of the leg before the setup ended." }
+    { at: END, t: "C5 is running toward the −4 and −4.5 projections. Every rule has passed: 7 / 7." }
   ];
   var evAt = {}; EV.forEach(function (e, k) { e.k = k; evAt[e.at] = e; });
 
@@ -106,7 +105,7 @@
     // HTF POI
     if (cur >= D.take) {
       line(x(D.poi.bar), y(D.poi.price), x(D.c2hb + 6), y(D.poi.price), K.poi, 1.2, [5, 3]);
-      if (!compact) txt("HTF POI · swing high", x(D.poi.bar), y(D.poi.price) - 9, K.poi, 10, "left", 600, SANS);
+      if (!compact) txt("HTF POI", x(D.poi.bar) - 4, y(D.poi.price), K.poi, 10, "right", 600, SANS);
       line(x(D.c1hb), y(D.c1h), x(D.take), y(D.c1h), K.liq, 1.5);
     }
     // candles
@@ -123,7 +122,7 @@
       var c = cand[L]; if (!c || cur < c.b0) return;
       if ((L === "C1" || L === "C2") && cur < c.b1) return;
       var hi = -1e9, hb = c.b0; for (var j = c.b0; j <= Math.min(cur, c.b1); j++) if (D.bars[j][1] > hi) { hi = D.bars[j][1]; hb = j; }
-      txt(L + (c.ok && cur >= c.b1 ? " ✓" : ""), x(hb), y(hi) - 13, K.bear, compact ? 10 : 12.5, "center", 700, SANS);
+      txt(L + (c.ok && cur >= c.b1 ? " ✓" : ""), x(hb), y(hi) - 24, K.bear, compact ? 10 : 12.5, "center", 700, SANS);
     });
     // HTF panel (D1)
     var shown = byN.filter(function (c) { return cur >= c.b0; });
@@ -146,21 +145,20 @@
 
   function status(cur) {
     var valid = cur >= D.cisd.bar, reached = 0;
-    if (valid) { var lo = 1e9; for (var i = D.cisd.bar; i <= cur; i++) lo = Math.min(lo, D.bars[i][2]); reached = Math.max(0, (D.base - lo) / D.leg); }
-    var labels = ["C1", "C2", "C3", "C4", "C5", "C6"], tr = [];
-    for (var k = 0; k < labels.length; k++) {
+    if (valid) { var lo = 1e9; for (var i = D.cisd.bar; i < cur; i++) lo = Math.min(lo, D.bars[i][2]); reached = Math.max(0, (D.base - lo) / D.leg); }
+    var labels = ["C1", "C2", "C3", "C4", "C5", "C6"], tr = [], from = cur > D.c2end ? 1 : 0;
+    for (var k = from; k < labels.length; k++) {
       var c = cand[labels[k]];
       if (!c) { if (cur >= C5.b1) { tr.push("C6 ○"); } break; }
-      if (cur > c.b1 || cur === c.b1 && cur === END) tr.push(labels[k] + (c.ok ? " ✓" : " •"));
+      if (cur > c.b1) tr.push(labels[k] + (c.ok ? " ✓" : " •"));
       else if (cur >= c.b0) { tr.push(labels[k] + " ◐ now"); tr.push((labels[k + 1] || "") + " ○"); break; }
     }
-    if (cur === END) tr.push("C6 ○");
     var chk = function (ok, extra) { return ok ? '<b class="ok">✓' + (extra ? " " + extra : "") + "</b>" : '<b class="no">○</b>'; };
     var rules = [["POI", cur >= D.take, "Swing high"], ["Sweep", cur >= D.take], ["CISD", valid], ["SMT", cur >= D.c2hb, "SILVER"],
-      ["Wick zone", cur >= tapBar], ["EQ", cur >= C3.b1, "held"]];
+      ["Wick zone", cur >= tapBar], ["EQ", cur >= C3.b1, "held"], ["IFVG", valid]];
     var score = rules.filter(function (r) { return r[1]; }).length;
     var chips = rules.map(function (r) { return "<span>" + r[0] + " " + chk(r[1], r[2]) + "</span>"; }).join("") +
-      '<span>IFVG <b class="no">○ none</b></span><span>Score <b>' + score + " / 7</b></span>";
+      '<span>Score <b>' + score + " / 7</b></span><span></span>";
     tblEl.innerHTML = '<div class="row hdr"><span>◆ RSCM</span><span>D1 → 60 · 00:00 NY</span></div>' +
       (valid ? '<div class="row bias"><span>▼ BEARISH</span><span>Type 1 · C2 closure · reached −' + reached.toFixed(1) + "</span></div>"
              : '<div class="row hdr"><span>◆ NEUTRAL</span><span>' + (cur >= D.take ? "C2 forming" : "watching") + "</span></div>") +
