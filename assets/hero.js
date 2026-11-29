@@ -1,4 +1,4 @@
-/* RSCM home-page replay: a real bearish gold setup (C2 Mon 9 Nov 2026), drawn bar by bar from
+/* RangeCRT home-page replay: a real bearish gold setup (C2 Mon 9 Nov 2026), drawn bar by bar from
    window.RSCM_REPLAY (exported by tools/hero_data.py from the indicator's Python port). No libraries. */
 (function () {
   var D = window.RSCM_REPLAY, root = document.getElementById("replay");
@@ -159,7 +159,7 @@
     var score = rules.filter(function (r) { return r[1]; }).length;
     var chips = rules.map(function (r) { return "<span>" + r[0] + " " + chk(r[1], r[2]) + "</span>"; }).join("") +
       '<span>Score <b>' + score + " / 7</b></span><span></span>";
-    tblEl.innerHTML = '<div class="row hdr"><span>◆ RSCM</span><span>D1 → 60 · 00:00 NY</span></div>' +
+    tblEl.innerHTML = '<div class="row hdr"><span>◆ RangeCRT</span><span>D1 → 60 · 00:00 NY</span></div>' +
       (valid ? '<div class="row bias"><span>▼ BEARISH</span><span>Type 1 · C2 closure · reached −' + reached.toFixed(1) + "</span></div>"
              : '<div class="row hdr"><span>◆ NEUTRAL</span><span>' + (cur >= D.take ? "C2 forming" : "watching") + "</span></div>") +
       '<div class="row"><span>' + tr.join("  ") + "</span></div>" + '<div class="chips">' + chips + "</div>";

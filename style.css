@@ -1,4 +1,4 @@
-/* RSCM · Reversed Swing Continuation Model — sales site
+/* RangeCRT · Candle Range Theory model — sales site
    Layout concept: a chart terminal. Sections read like annotated chart panes, framed by a price-scale gutter,
    and the C1 → C2 → C3 sequence (a real order) is the one structural device that repeats.
    Single dark theme by choice: it matches the indicator's Black theme and every chart on the page. */
